@@ -18,26 +18,7 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db = SQLAlchemy(app)
 
-@app.route("/db-check")
-def db_check():
-    try:
-        result = db.session.execute(
-            db.text("SELECT current_database(), version()")
-        )
-        database_name, version = result.fetchone()
 
-        if "PostgreSQL" in version:
-            return f"""
-                PostgreSQL Connected Successfully!<br>
-                Database: {database_name}<br>
-                Version: {version}
-            """
-
-        return "Connected, but not using PostgreSQL."
-
-    except Exception as e:
-        db.session.rollback()
-        return f"Database Connection Failed: {str(e)}", 500
 
 class Medicine(db.Model):
 
