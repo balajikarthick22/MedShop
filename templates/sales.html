@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}
+Sales - Medical Shop
+{% endblock %}
+
+{% block content %}
+
+<h2>Sales</h2>
+
+<a href="{{ url_for('new_sale') }}">
+    New Sale
+</a>
+
+<br><br>
+
+{% if sales %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Invoice Number</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total Amount</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for sale in sales %}
+
+        <tr>
+
+            <td>
+                {{ sale.invoice_number }}
+            </td>
+
+            <td>
+                {% if sale.customer %}
+                    {{ sale.customer.name }}
+                {% else %}
+                    Walk-in Customer
+                {% endif %}
+            </td>
+
+            <td>
+                {{ sale.sale_date }}
+            </td>
+
+            <td>
+                ₹{{ sale.total_amount }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% else %}
+
+<p>No sales recorded yet.</p>
+
+{% endif %}
+
+{% endblock %}

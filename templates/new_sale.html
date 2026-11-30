@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block title %}
+New Sale - Medical Shop
+{% endblock %}
+
+{% block content %}
+
+<h2>New Sale</h2>
+
+<label>Customer</label>
+
+<select id="customer">
+    <option value="">Walk-in Customer</option>
+
+    {% for customer in customers %}
+        <option value="{{ customer.id }}">
+            {{ customer.name }} - {{ customer.phone }}
+        </option>
+    {% endfor %}
+</select>
+
+<br><br>
+
+<label>Medicine</label>
+
+<select id="medicine">
+    <option value="">Select Medicine</option>
+
+    {% for stock in stocks %}
+        <option
+            value="{{ stock.id }}"
+            data-price="{{ stock.selling_price }}"
+            data-stock="{{ stock.quantity }}"
+        >
+            {{ stock.medicine.name }}
+            | Batch: {{ stock.batch_number }}
+            | Stock: {{ stock.quantity }}
+            | ₹{{ stock.selling_price }}
+        </option>
+    {% endfor %}
+
+</select>
+
+<br><br>
+
+<label>Quantity</label>
+
+<input
+    type="number"
+    id="quantity"
+    min="1"
+    value="1"
+>
+
+<br><br>
+
+<button type="button" onclick="addItem()">
+    Add Medicine
+</button>
+
+<hr>
+
+<h3>Bill</h3>
+
+<table id="billTable">
+
+    <thead>
+        <tr>
+            <th>Medicine</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    </tbody>
+
+</table>
+
+<h3>
+    Total: ₹<span id="total">0.00</span>
+</h3>
+
+<br>
+
+<button type="button" onclick="completeSale()">
+    Complete Sale
+</button>
+
+<br><br>
+
+<a href="{{ url_for('sales') }}">
+    Back to Sales
+</a>
+
+
+<script>
+
+let billItems = [];
+
+
+function addItem() {
+
+    const medicineSelect = document.getElementById("medicine");
+    const quantityInput = document.getElementById("quantity");
+
+    const selectedOption =
+        medicineSelect.options[medicineSelect.selectedIndex];
+
+    if (!selectedOption.value) {
+        alert("Please select a medicine.");
+        return;
+    }
+
+    const quantity = parseInt(quantityInput.value);
+
+    if (quantity <= 0) {
+        alert("Quantity must be greater than 0.");
+        return;
+    }
+
+    const stock = parseInt(
+        selectedOption.dataset.stock
+    );
+
+    if (quantity > stock) {
+        alert(
+            "Not enough stock. Available: " + stock
+        );
+        return;
+    }
+
+    const medicineId = selectedOption.value;
+
+    const existingItem = billItems.find(
+        item => item.id === medicineId
+    );
+
+    if (existingItem) {
+
+        if (existingItem.quantity + quantity > stock) {
+            alert(
+                "Not enough stock. Available: " + stock
+            );
+            return;
+        }
+
+        existingItem.quantity += quantity;
+
+    } else {
+
+        billItems.push({
+            id: medicineId,
+            name: selectedOption.text,
+            quantity: quantity,
+            price: parseFloat(
+                selectedOption.dataset.price
+            )
+        });
+
+    }
+
+    displayBill();
+
+    medicineSelect.value = "";
+    quantityInput.value = 1;
+}
+
+
+function displayBill() {
+
+    const tableBody =
+        document.querySelector("#billTable tbody");
+
+    tableBody.innerHTML = "";
+
+    let total = 0;
+
+    billItems.forEach((item, index) => {
+
+        const subtotal =
+            item.quantity * item.price;
+
+        total += subtotal;
+
+        const row =
+            document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${item.name}</td>
+
+            <td>${item.quantity}</td>
+
+            <td>₹${item.price.toFixed(2)}</td>
+
+            <td>₹${subtotal.toFixed(2)}</td>
+
+            <td>
+                <button
+                    type="button"
+                    onclick="removeItem(${index})">
+                    Remove
+                </button>
+            </td>
+        `;
+
+        tableBody.appendChild(row);
+
+    });
+
+    document.getElementById("total").textContent =
+        total.toFixed(2);
+}
+
+
+function removeItem(index) {
+
+    billItems.splice(index, 1);
+
+    displayBill();
+}
+
+
+async function completeSale() {
+
+    if (billItems.length === 0) {
+
+        alert("Please add at least one medicine.");
+
+        return;
+    }
+
+    const customerId =
+        document.getElementById("customer").value;
+
+    const response = await fetch(
+        "{{ url_for('complete_sale') }}",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                customer_id: customerId,
+
+                items: billItems.map(item => ({
+                    id: item.id,
+                    quantity: item.quantity
+                }))
+
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    if (data.success) {
+
+        alert(
+            "Sale completed successfully!\nInvoice: "
+            + data.invoice
+        );
+
+        window.location.href =
+            "{{ url_for('sales') }}";
+
+    } else {
+
+        alert(data.message);
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

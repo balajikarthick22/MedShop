@@ -1,0 +1,67 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}
+Edit Customer - Medical Shop
+{% endblock %}
+
+{% block content %}
+
+<h2>Edit Customer</h2>
+
+<form method="POST">
+
+    <label>Customer Name</label>
+
+    <input
+        type="text"
+        name="name"
+        value="{{ customer.name }}"
+        required
+    >
+
+    <br><br>
+
+    <label>Phone</label>
+
+    <input
+        type="text"
+        name="phone"
+        value="{{ customer.phone or '' }}"
+    >
+
+    <br><br>
+
+    <label>Email</label>
+
+    <input
+        type="email"
+        name="email"
+        value="{{ customer.email or '' }}"
+    >
+
+    <br><br>
+
+    <label>Address</label>
+
+    <textarea
+        name="address"
+        rows="4"
+    >{{ customer.address or '' }}</textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Update Customer
+    </button>
+
+</form>
+
+<br>
+
+<a href="{{ url_for('customers') }}">
+    Back to Customers
+</a>
+
+{% endblock %}
+```

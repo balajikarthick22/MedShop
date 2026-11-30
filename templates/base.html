@@ -1,0 +1,338 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+        Medical Shop
+        {% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body class="app-body">
+
+    <!-- ================= BACKGROUND ================= -->
+
+    <div class="background-image"></div>
+
+
+    <!-- ================= APPLICATION ================= -->
+
+    <div class="app-container">
+
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+
+
+            <!-- LOGO -->
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    💊
+                </div>
+
+                <div class="logo-text">
+
+                    <h2>Medicare</h2>
+
+                    <span>
+                        Medical Store
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="sidebar-nav">
+
+
+                <!-- MAIN MENU -->
+
+                <p class="nav-title">
+                    MAIN MENU
+                </p>
+
+
+                <a
+                    href="{{ url_for('home') }}"
+                    class="nav-link"
+                >
+
+                    <span class="nav-icon">
+                        🏠
+                    </span>
+
+                    <span class="nav-text">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('medicines') }}"
+                    class="nav-link"
+                >
+
+                    <span class="nav-icon">
+                        💊
+                    </span>
+
+                    <span class="nav-text">
+                        Medicines
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('stock') }}"
+                    class="nav-link"
+                >
+
+                    <span class="nav-icon">
+                        📦
+                    </span>
+
+                    <span class="nav-text">
+                        Inventory
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('customers') }}"
+                    class="nav-link"
+                >
+
+                    <span class="nav-icon">
+                        👥
+                    </span>
+
+                    <span class="nav-text">
+                        Customers
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('sales') }}"
+                    class="nav-link"
+                >
+
+                    <span class="nav-icon">
+                        🛒
+                    </span>
+
+                    <span class="nav-text">
+                        Sales
+                    </span>
+
+                </a>
+
+
+
+                <!-- QUICK ACTIONS -->
+
+                <p class="nav-title">
+                    QUICK ACTIONS
+                </p>
+
+
+                <a
+                    href="{{ url_for('add_medicine') }}"
+                    class="nav-link"
+                >
+
+                    <span class="nav-icon">
+                        ➕
+                    </span>
+
+                    <span class="nav-text">
+                        Add Medicine
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('add_stock') }}"
+                    class="nav-link"
+                >
+
+                    <span class="nav-icon">
+                        📥
+                    </span>
+
+                    <span class="nav-text">
+                        Add Stock
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('new_sale') }}"
+                    class="nav-link"
+                >
+
+                    <span class="nav-icon">
+                        🧾
+                    </span>
+
+                    <span class="nav-text">
+                        New Sale
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="sidebar-footer">
+
+                <span>
+                    Medical Shop System
+                </span>
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- ================= MAIN AREA ================= -->
+
+        <div class="main-area">
+
+
+            <!-- ================= TOP BAR ================= -->
+
+            <header class="topbar">
+
+
+                <div class="page-heading">
+
+                    <h1>
+
+                        {% block page_heading %}
+                        Medical Shop
+                        {% endblock %}
+
+                    </h1>
+
+                </div>
+
+
+
+                <div class="topbar-right">
+
+
+                    <!-- SYSTEM STATUS -->
+
+                    <div class="shop-status">
+
+                        <span class="status-dot"></span>
+
+                        <span>
+                            System Online
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- USER PROFILE -->
+
+                    <div class="user-profile">
+
+
+                        <div class="user-avatar">
+                            A
+                        </div>
+
+
+                        <div class="user-info">
+
+                            <strong>
+                                Admin
+                            </strong>
+
+                            <span>
+                                Pharmacy
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </header>
+
+
+
+            <!-- ================= PAGE CONTENT ================= -->
+
+            <main class="content">
+
+                {% block content %}
+
+                {% endblock %}
+
+            </main>
+
+
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer class="footer">
+
+                <span>
+                    © 2026 Medical Shop Management System
+                </span>
+
+            </footer>
+
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>
+```

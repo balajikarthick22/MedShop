@@ -1,0 +1,933 @@
+css
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2937;
+    background:white;
+
+
+}
+
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   BACKGROUND IMAGE
+========================================================= */
+
+.app-body {
+    position: relative;
+    min-height: 100vh;
+    background: #f5f7fb;
+}
+
+
+.background-image {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(245, 247, 251, 0.60),
+            rgba(245, 247, 251, 0.60)
+        ),
+        url("/static/pharmacy-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   MAIN APPLICATION
+========================================================= */
+
+.app-container {
+    display: flex;
+
+    min-height: 100vh;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+
+    background: #ffffff;
+
+    border-right: 1px solid #e5e7eb;
+
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   SIDEBAR SCROLLBAR
+========================================================= */
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+
+.sidebar::-webkit-scrollbar-track {
+    background: #f5f7fb;
+}
+
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 24px 20px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    flex-shrink: 0;
+}
+
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #e8f5ee;
+
+    border-radius: 10px;
+
+    font-size: 22px;
+
+    flex-shrink: 0;
+}
+
+
+.logo h2 {
+    font-size: 20px;
+
+    margin-bottom: 3px;
+
+    color: #111827;
+}
+
+
+.logo span {
+    font-size: 12px;
+
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   SIDEBAR NAVIGATION
+========================================================= */
+
+.sidebar-nav {
+    padding: 20px 14px;
+
+    flex: 1;
+}
+
+
+.nav-title {
+    font-size: 11px;
+
+    font-weight: bold;
+
+    color: #9ca3af;
+
+    margin: 18px 10px 8px;
+
+    letter-spacing: 0.8px;
+}
+
+
+.nav-link {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 14px;
+
+    margin-bottom: 5px;
+
+    border-radius: 8px;
+
+    color: #4b5563;
+
+    font-size: 14px;
+
+    transition: all 0.2s ease;
+}
+
+
+.nav-icon {
+    width: 22px;
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+
+.nav-text {
+    white-space: nowrap;
+}
+
+
+.nav-link:hover {
+    background: #f0f7f3;
+
+    color: #166534;
+
+    transform: translateX(2px);
+}
+
+
+/* =========================================================
+   SIDEBAR FOOTER
+========================================================= */
+
+.sidebar-footer {
+    padding: 18px;
+
+    border-top: 1px solid #e5e7eb;
+
+    font-size: 11px;
+
+    color: #9ca3af;
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+.main-area {
+    margin-left: 250px;
+
+    width: calc(100% - 250px);
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: rgba(245, 247, 251, 0.68);
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.topbar {
+    height: 72px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    flex-shrink: 0;
+}
+
+
+.page-heading h1 {
+    font-size: 20px;
+
+    color: #111827;
+}
+
+
+.topbar-right {
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+
+/* =========================================================
+   SYSTEM STATUS
+========================================================= */
+
+.shop-status {
+    font-size: 13px;
+
+    color: #6b7280;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+}
+
+
+/* =========================================================
+   USER PROFILE
+========================================================= */
+
+.user-profile {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: #166534;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+}
+
+
+.user-info {
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.user-info strong {
+    font-size: 13px;
+
+    color: #111827;
+}
+
+
+.user-info span {
+    font-size: 11px;
+
+    color: #9ca3af;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.content {
+    padding: 30px;
+
+    flex: 1;
+
+    background: transparent;
+}
+
+
+/* =========================================================
+   HEADINGS
+========================================================= */
+
+.content h2 {
+    font-size: 24px;
+
+    margin-bottom: 20px;
+
+    color: #111827;
+}
+
+
+.content h3 {
+    margin-bottom: 12px;
+
+    color: #111827;
+}
+
+
+/* =========================================================
+   DASHBOARD CARDS
+========================================================= */
+
+.dashboard-cards {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+}
+
+
+.card {
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.05);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+.card h3 {
+    font-size: 13px;
+
+    font-weight: normal;
+
+    color: #6b7280;
+
+    margin-bottom: 12px;
+}
+
+
+.card p {
+    font-size: 28px;
+
+    font-weight: bold;
+
+    color: #111827;
+}
+
+
+/* =========================================================
+   QUICK ACTIONS
+========================================================= */
+
+.quick-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+
+.quick-actions a {
+    background: #166534;
+
+    color: white;
+
+    padding: 11px 16px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    transition: all 0.2s ease;
+}
+
+
+.quick-actions a:hover {
+    background: #14532d;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+button {
+    border: none;
+
+    background: #166534;
+
+    color: white;
+
+    padding: 11px 18px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    transition: all 0.2s ease;
+}
+
+
+button:hover {
+    background: #14532d;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   NORMAL LINKS
+========================================================= */
+
+.content > a {
+    display: inline-block;
+
+    background: #166534;
+
+    color: white;
+
+    padding: 10px 16px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    margin-bottom: 15px;
+
+    transition: all 0.2s ease;
+}
+
+
+.content > a:hover {
+    background: #14532d;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+
+thead {
+    background: #f9fafb;
+}
+
+
+th {
+    text-align: left;
+
+    padding: 13px 15px;
+
+    font-size: 12px;
+
+    color: #6b7280;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+td {
+    padding: 14px 15px;
+
+    font-size: 13px;
+
+    border-bottom: 1px solid #f0f0f0;
+}
+
+
+tbody tr:hover {
+    background: #fafafa;
+}
+
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   TABLE LINKS
+========================================================= */
+
+td a {
+    color: #166534;
+
+    font-weight: 600;
+}
+
+
+td a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+form {
+    background: rgba(255, 255, 255, 0.97);
+
+    padding: 25px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    max-width: 650px;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+
+label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #374151;
+}
+
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    background: #ffffff;
+}
+
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #166534;
+
+    box-shadow:
+        0 0 0 2px rgba(22, 101, 52, 0.08);
+}
+
+
+textarea {
+    resize: vertical;
+}
+
+
+/* =========================================================
+   FORM SPACING
+========================================================= */
+
+form br {
+    display: none;
+}
+
+
+form label:not(:first-child) {
+    margin-top: 16px;
+}
+
+
+form button {
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   HORIZONTAL LINE
+========================================================= */
+
+hr {
+    border: none;
+
+    border-top: 1px solid #e5e7eb;
+
+    margin: 30px 0;
+}
+
+
+/* =========================================================
+   INVOICE
+========================================================= */
+
+.invoice {
+    background: #ffffff;
+
+    padding: 35px;
+
+    max-width: 900px;
+
+    margin: auto;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+.invoice h2 {
+    margin-bottom: 5px;
+}
+
+
+.invoice p {
+    margin-bottom: 8px;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    padding: 18px 30px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border-top: 1px solid #e5e7eb;
+
+    color: #9ca3af;
+
+    font-size: 12px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 70px;
+    }
+
+
+    .logo {
+        justify-content: center;
+
+        padding: 18px 10px;
+    }
+
+
+    .logo-text {
+        display: none;
+    }
+
+
+    .nav-title {
+        display: none;
+    }
+
+
+    .nav-link {
+        justify-content: center;
+
+        padding: 12px 5px;
+    }
+
+
+    .nav-text {
+        display: none;
+    }
+
+
+    .sidebar-footer {
+        display: none;
+    }
+
+
+    .main-area {
+        margin-left: 70px;
+
+        width: calc(100% - 70px);
+    }
+
+
+    .content {
+        padding: 20px;
+    }
+
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+
+    .user-info,
+    .shop-status {
+        display: none;
+    }
+
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+
+    table {
+        display: block;
+
+        overflow-x: auto;
+
+        white-space: nowrap;
+    }
+
+
+    .topbar-right {
+        gap: 10px;
+    }
+
+}
+

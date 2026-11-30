@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard - Medical Shop
+{% endblock %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="dashboard-cards">
+
+    <div class="card">
+        <h3>Total Medicines</h3>
+        <p>{{ total_medicines }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Stock</h3>
+        <p>{{ total_stock }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Today's Sales</h3>
+        <p>₹{{ today_sales_amount }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Low Stock</h3>
+        <p>{{ low_stock|length }}</p>
+    </div>
+
+</div>
+
+<hr>
+
+<h3>Quick Actions</h3>
+
+<div class="quick-actions">
+
+    <a href="{{ url_for('add_medicine') }}">
+        Add Medicine
+    </a>
+
+    <a href="{{ url_for('add_stock') }}">
+        Add Stock
+    </a>
+
+    <a href="{{ url_for('new_sale') }}">
+        New Sale
+    </a>
+
+    <a href="{{ url_for('add_customer') }}">
+        Add Customer
+    </a>
+
+</div>
+
+<hr>
+
+<h3>Low Stock Medicines</h3>
+
+{% if low_stock %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Medicine</th>
+            <th>Batch</th>
+            <th>Quantity</th>
+            <th>Minimum Stock</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for stock in low_stock %}
+        <tr>
+            <td>{{ stock.medicine.name }}</td>
+            <td>{{ stock.batch_number }}</td>
+            <td>{{ stock.quantity }}</td>
+            <td>{{ stock.medicine.minimum_stock }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+
+<p>No low-stock medicines.</p>
+
+{% endif %}
+
+<hr>
+
+<h3>Expiring Soon</h3>
+
+{% if expiring_stock %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Medicine</th>
+            <th>Batch</th>
+            <th>Expiry Date</th>
+            <th>Quantity</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for stock in expiring_stock %}
+        <tr>
+            <td>{{ stock.medicine.name }}</td>
+            <td>{{ stock.batch_number }}</td>
+            <td>{{ stock.expiry_date }}</td>
+            <td>{{ stock.quantity }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+
+<p>No medicines expiring within 30 days.</p>
+
+{% endif %}
+
+<hr>
+
+<h3>Recent Sales</h3>
+
+{% if recent_sales %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Invoice</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for sale in recent_sales %}
+        <tr>
+            <td>{{ sale.invoice_number }}</td>
+
+            <td>
+                {% if sale.customer %}
+                    {{ sale.customer.name }}
+                {% else %}
+                    Walk-in Customer
+                {% endif %}
+            </td>
+
+            <td>{{ sale.sale_date }}</td>
+
+            <td>₹{{ sale.total_amount }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+
+<p>No sales yet.</p>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}
+Invoice {{ sale.invoice_number }} - Medical Shop
+{% endblock %}
+
+{% block content %}
+
+<div class="invoice">
+
+    <h2>Medical Shop</h2>
+
+    <h3>Invoice</h3>
+
+    <hr>
+
+    <p>
+        <strong>Invoice Number:</strong>
+        {{ sale.invoice_number }}
+    </p>
+
+    <p>
+        <strong>Date:</strong>
+        {{ sale.sale_date }}
+    </p>
+
+    <hr>
+
+    <h3>Customer Details</h3>
+
+    {% if sale.customer %}
+
+        <p>
+            <strong>Name:</strong>
+            {{ sale.customer.name }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ sale.customer.phone }}
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            {{ sale.customer.address }}
+        </p>
+
+    {% else %}
+
+        <p>
+            Walk-in Customer
+        </p>
+
+    {% endif %}
+
+    <hr>
+
+    <h3>Purchased Medicines</h3>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Medicine</th>
+                <th>Batch</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in sale.items %}
+
+            <tr>
+
+                <td>
+                    {{ item.medicine_batch.medicine.name }}
+                </td>
+
+                <td>
+                    {{ item.medicine_batch.batch_number }}
+                </td>
+
+                <td>
+                    {{ item.quantity }}
+                </td>
+
+                <td>
+                    ₹{{ item.selling_price }}
+                </td>
+
+                <td>
+                    ₹{{ item.subtotal }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <hr>
+
+    <h3>
+        Total Amount:
+        ₹{{ sale.total_amount }}
+    </h3>
+
+    <br>
+
+    <button onclick="window.print()">
+        Print Invoice
+    </button>
+
+    <br><br>
+
+    <a href="{{ url_for('sales') }}">
+        Back to Sales
+    </a>
+
+</div>
+
+{% endblock %}

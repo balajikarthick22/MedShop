@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}
+Medicines - Medical Shop
+{% endblock %}
+
+{% block content %}
+
+<h2>Medicines</h2>
+
+<a href="{{ url_for('add_medicine') }}">Add Medicine</a>
+
+<br><br>
+
+{% if medicines %}
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Generic Name</th>
+            <th>Category</th>
+            <th>Manufacturer</th>
+            <th>Minimum Stock</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for medicine in medicines %}
+
+        <tr>
+            <td>{{ medicine.id }}</td>
+            <td>{{ medicine.name }}</td>
+            <td>{{ medicine.generic_name }}</td>
+            <td>{{ medicine.category }}</td>
+            <td>{{ medicine.manufacturer }}</td>
+            <td>{{ medicine.minimum_stock }}</td>
+
+            <td>
+                <a href="{{ url_for('edit_medicine', id=medicine.id) }}">
+                    Edit
+                </a>
+
+                |
+
+                <a href="{{ url_for('delete_medicine', id=medicine.id) }}">
+                    Delete
+                </a>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% else %}
+
+<p>No medicines added yet.</p>
+
+{% endif %}
+
+{% endblock %}
